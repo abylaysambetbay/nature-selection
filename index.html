@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Natural Selection Simulator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Main Menu -->
+    <section id="screen-menu" class="screen active">
+      <h1 class="title">Natural Selection Simulator</h1>
+      <div class="menu-actions">
+        <button id="btn-start" class="big-btn">Start Simulation</button>
+        <button id="btn-refs" class="big-btn secondary">References &amp; Evidence</button>
+      </div>
+      <p class="footer">Educational simulation — teacher-safe, professional</p>
+    </section>
+
+    <!-- References -->
+    <section id="screen-refs" class="screen">
+      <header class="top-row">
+        <button class="back small-btn" data-action="back">Back</button>
+        <h2>References &amp; Evidence</h2>
+      </header>
+      <div class="refs-list" id="refs-list" tabindex="0" aria-label="References list">
+        <!-- Cards inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Mode Selection -->
+    <section id="screen-mode" class="screen">
+      <header class="top-row">
+        <button class="back small-btn" data-action="back">Back</button>
+        <h2>Choose Moth Type</h2>
+      </header>
+
+      <div class="mode-grid">
+        <div class="moth-card" id="card-dark" data-type="dark" role="button" tabindex="0">
+          <div class="moth-swatch dark-swatch"></div>
+          <div class="moth-label">Dark Moth</div>
+        </div>
+
+        <div class="moth-card" id="card-white" data-type="white" role="button" tabindex="0">
+          <div class="moth-swatch white-swatch"></div>
+          <div class="moth-label">White Moth</div>
+        </div>
+      </div>
+
+      <div id="mode-extra" class="mode-extra hidden">
+        <h3>Choose Time of Day</h3>
+        <div class="toggle-row">
+          <button id="btn-day" class="pill">Day</button>
+          <button id="btn-night" class="pill">Night</button>
+        </div>
+
+        <h3>Background (bark)</h3>
+        <div class="toggle-row">
+          <button id="btn-oak" class="pill">Oak (dark)</button>
+          <button id="btn-birch" class="pill">Birch (light)</button>
+        </div>
+
+        <div class="start-row">
+          <button id="btn-mode-start" class="big-btn">Start Simulation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulation -->
+    <section id="screen-sim" class="screen">
+      <div class="top-bar">
+        <button class="back small-btn" data-action="back" id="back-sim">Back</button>
+
+        <div class="stat-pills">
+          <div id="pill-timer" class="pill-stat">Timer: 0s</div>
+          <div id="pill-remaining" class="pill-stat">Remaining moths: 0</div>
+        </div>
+
+        <div class="small-controls">
+          <button id="sim-oak" class="tiny">Oak</button>
+          <button id="sim-birch" class="tiny">Birch</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="sim-canvas" width="1000" height="600" aria-label="Simulation area"></canvas>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="screen-results" class="screen">
+      <h2>Results</h2>
+      <div class="results-card">
+        <p id="results-time">Total time taken: 0 s</p>
+        <p class="results-msg">Camouflaged moths survived longer under these conditions.</p>
+        <div class="results-actions">
+          <button id="btn-restart" class="big-btn">Restart Simulation</button>
+          <button class="back small-btn" data-action="back">Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notes:
+       - If you want to use PNG assets, place the following files in the same folder as these files:
+         oak.png, birch.png, black_moth.png, white_moth.png
+       - If the images are missing the game will use procedurally drawn bark and simple moth shapes.
+  -->
+  <script src="game.js"></script>
+</body>
+</html>
